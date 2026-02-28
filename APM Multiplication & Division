@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Matematika SD UNGGULAN Akar Panrita</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+        }
+        .title-font { font-family: 'Fredoka One', cursive; }
+        .card-bounce:hover:not(:disabled) { transform: scale(1.05); transition: 0.3s; }
+        .progress-bar { transition: width 0.5s ease-in-out; }
+        .option-btn:active:not(:disabled) { transform: scale(0.95); }
+        .bg-mixed { background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%); }
+        
+        .timer-warning {
+            animation: pulse-red 0.3s infinite alternate;
+        }
+        @keyframes pulse-red {
+            from { color: #ef4444; transform: scale(1); }
+            to { color: #b91c1c; transform: scale(1.2); }
+        }
+
+        .locked {
+            background-color: #d1d5db !important;
+            cursor: not-allowed;
+            opacity: 0.7;
+            filter: grayscale(1);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .logo-sd {
+            max-width: 100px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+        .logo-sd-large {
+            max-width: 130px;
+        }
+        .logo-sd-small {
+            max-width: 50px;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="app" class="max-w-4xl mx-auto">
+        
+        <!-- 1. MODE SELECTION SCREEN (Layar Paling Awal) -->
+        <div id="mode-screen" class="text-center bg-white rounded-3xl shadow-xl p-8 border-4 border-blue-400">
+            <div class="logo-container">
+                <img src="https://api.screenshotone.com/take?url=https%3A%2F%2Ffiles.oaiusercontent.com%2Ffile-XpI5mO2WcAtbXkY1S8fVzL%3Fse%3D2024-05-22T08%253A46%253A17Z%26sp%3Dr%26sv%3D2021-08-06%26sr%3Db%26rscc%3Dmax-age%253D31536000%252C%2520immutable%26rscd%3Dattachment%253B%2520filename%253Dlgo_sd_panrita-removebg-preview.jpg%26sig%3DA4uW90vjE8Gf4p6J/vO6r7F0K4Zt8mO2WcAtbXkY1S8fVzL&access_key=YOUR_ACCESS_KEY" alt="Logo SD UNGGULAN" class="logo-sd logo-sd-large" onerror="this.src='https://placehold.co/140x140?text=SD+Panrita'">
+            </div>
+            <h1 class="title-font text-2xl text-gray-700 mb-1">SD UNGGULAN</h1>
+            <h1 class="title-font text-3xl text-orange-500 mb-8 uppercase">Akar Panrita Mamminasata</h1>
+            
+            <h2 class="title-font text-2xl text-blue-600 mb-6">Pilih Jenis Petualanganmu:</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-lg mx-auto">
+                <button onclick="selectOperation('kali')" class="bg-orange-500 hover:bg-orange-600 text-white rounded-2xl p-8 shadow-lg transform hover:scale-105 transition-all">
+                    <div class="text-5xl mb-2">×</div>
+                    <div class="title-font text-2xl">PERKALIAN</div>
+                </button>
+                <button onclick="selectOperation('bagi')" class="bg-blue-500 hover:bg-blue-600 text-white rounded-2xl p-8 shadow-lg transform hover:scale-105 transition-all">
+                    <div class="text-5xl mb-2">÷</div>
+                    <div class="title-font text-2xl">PEMBAGIAN</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. SETUP LEVEL SCREEN -->
+        <div id="setup-screen" class="hidden text-center bg-white rounded-3xl shadow-xl p-8 border-4 border-orange-400">
+            <div class="logo-container">
+                <img src="https://api.screenshotone.com/take?url=https%3A%2F%2Ffiles.oaiusercontent.com%2Ffile-XpI5mO2WcAtbXkY1S8fVzL%3Fse%3D2024-05-22T08%253A46%253A17Z%26sp%3Dr%26sv%3D2021-08-06%26sr%3Db%26rscc%3Dmax-age%253D31536000%252C%2520immutable%26rscd%3Dattachment%253B%2520filename%253Dlgo_sd_panrita-removebg-preview.jpg%26sig%3DA4uW90vjE8Gf4p6J/vO6r7F0K4Zt8mO2WcAtbXkY1S8fVzL&access_key=YOUR_ACCESS_KEY" alt="Logo SD UNGGULAN" class="logo-sd logo-sd-large" onerror="this.src='https://placehold.co/140x140?text=SD+Panrita'">
+            </div>
+            
+            <div class="bg-blue-50 rounded-2xl p-6 mb-8 border-2 border-blue-100">
+                <h2 class="title-font text-2xl text-blue-600 mb-4">Halo Petualang Cilik! 👋</h2>
+                <p class="text-lg text-gray-700 font-bold mb-4">Kamu sudah mahir sampai angka berapa?</p>
+                
+                <div class="flex justify-center mb-4">
+                    <select id="initial-level-select" class="text-2xl p-4 rounded-xl border-4 border-orange-200 focus:border-orange-500 outline-none title-font bg-white shadow-inner">
+                        <option value="1">Angka 1</option>
+                        <option value="2">Angka 2</option>
+                        <option value="3">Angka 3</option>
+                        <option value="4">Angka 4</option>
+                        <option value="5">Angka 5</option>
+                        <option value="6">Angka 6</option>
+                        <option value="7">Angka 7</option>
+                        <option value="8">Angka 8</option>
+                        <option value="9">Angka 9</option>
+                        <option value="10">Sudah Mahir Semua (Campuran)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-4 max-w-sm mx-auto">
+                <button onclick="saveInitialLevel()" class="bg-orange-500 hover:bg-orange-600 text-white title-font text-2xl py-5 px-12 rounded-2xl shadow-lg transition-all transform hover:scale-105 active:scale-95">
+                    Mulai Petualangan! 🚀
+                </button>
+                <button onclick="backToModeSelection()" class="text-gray-500 hover:text-blue-600 font-bold transition-all py-2">
+                    ⬅️ Kembali ke Pilih Operasi
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. MAIN MENU -->
+        <div id="main-menu" class="hidden text-center">
+            <div class="logo-container">
+                <img src="https://api.screenshotone.com/take?url=https%3A%2F%2Ffiles.oaiusercontent.com%2Ffile-XpI5mO2WcAtbXkY1S8fVzL%3Fse%3D2024-05-22T08%253A46%253A17Z%26sp%3Dr%26sv%3D2021-08-06%26sr%3Db%26rscc%3Dmax-age%253D31536000%252C%2520immutable%26rscd%3Dattachment%253B%2520filename%253Dlgo_sd_panrita-removebg-preview.jpg%26sig%3DA4uW90vjE8Gf4p6J/vO6r7F0K4Zt8mO2WcAtbXkY1S8fVzL&access_key=YOUR_ACCESS_KEY" alt="Logo SD" class="logo-sd" onerror="this.src='https://placehold.co/100x100?text=SD+Panrita'">
+            </div>
+            <h1 id="menu-title" class="title-font text-3xl md:text-5xl text-orange-500 mb-2 drop-shadow-md">Petualangan Matematika</h1>
+            <p class="text-blue-600 font-bold mb-8 text-lg uppercase tracking-wide">SD UNGGULAN Akar Panrita Mamminasata</p>
+            
+            <div id="menu-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-8"></div>
+
+            <div class="max-w-md mx-auto space-y-4">
+                <button id="mixed-btn" onclick="startMixedModule()" class="bg-mixed w-full py-6 rounded-2xl text-white title-font text-3xl shadow-xl card-bounce border-4 border-white locked" disabled>
+                    🔒 CAMPURAN 🔒
+                </button>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="backToModeSelection()" class="bg-blue-100 hover:bg-blue-200 text-blue-700 font-bold py-3 px-2 rounded-xl transition-all text-xs">
+                        ⬅️ Ganti Operasi (×/÷)
+                    </button>
+                    <button onclick="resetApplication()" class="bg-red-50 hover:bg-red-100 text-red-500 font-bold py-3 px-2 rounded-xl transition-all text-xs">
+                        🔄 Reset Level/Pemain
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. GAME SCREEN -->
+        <div id="game-screen" class="hidden">
+            <div class="bg-white rounded-3xl shadow-xl p-6 md:p-10 border-4 border-blue-400 relative">
+                <div class="absolute top-4 left-1/2 -translate-x-1/2 opacity-20 pointer-events-none">
+                     <img src="https://api.screenshotone.com/take?url=https%3A%2F%2Ffiles.oaiusercontent.com%2Ffile-XpI5mO2WcAtbXkY1S8fVzL%3Fse%3D2024-05-22T08%253A46%253A17Z%26sp%3Dr%26sv%3D2021-08-06%26sr%3Db%26rscc%3Dmax-age%253D31536000%252C%2520immutable%26rscd%3Dattachment%253B%2520filename%253Dlgo_sd_panrita-removebg-preview.jpg%26sig%3DA4uW90vjE8Gf4p6J/vO6r7F0K4Zt8mO2WcAtbXkY1S8fVzL&access_key=YOUR_ACCESS_KEY" alt="Logo SD" class="logo-sd logo-sd-small" onerror="this.src='https://placehold.co/60x60?text=SD'">
+                </div>
+
+                <button onclick="backToMenu()" class="absolute top-4 left-4 bg-gray-200 hover:bg-gray-300 py-2 px-4 rounded-full transition font-bold text-gray-700 flex items-center gap-1 z-10">
+                    🏠 <span class="hidden sm:inline">Menu</span>
+                </button>
+
+                <div class="absolute top-4 right-4 flex items-center gap-2 bg-yellow-100 px-4 py-2 rounded-full border-2 border-yellow-400 shadow-sm z-10">
+                    <span class="text-xl">⏳</span>
+                    <span id="timer-text" class="text-2xl font-bold text-yellow-700">15</span>
+                </div>
+                
+                <div class="text-center mb-6 pt-10">
+                    <h2 id="module-title" class="title-font text-3xl text-blue-600 underline decoration-yellow-400">Operasi</h2>
+                    <div class="w-full bg-gray-200 rounded-full h-4 mt-6 overflow-hidden border border-gray-100 shadow-inner">
+                        <div id="progress" class="bg-green-400 h-full progress-bar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2 font-bold italic uppercase tracking-wider">Tantangan <span id="current-index">1</span> dari 20</p>
+                </div>
+
+                <div class="flex flex-col items-center justify-center space-y-8 py-8 md:py-12">
+                    <div class="text-5xl md:text-7xl title-font text-gray-800 tracking-widest flex items-center gap-4 bg-gray-50 px-8 py-4 rounded-3xl border-2 border-dashed border-gray-200">
+                        <span id="num-left" class="text-blue-500">?</span> 
+                        <span id="op-symbol" class="text-gray-400">×</span> 
+                        <span id="num-right" class="text-orange-500">?</span> 
+                        <span class="text-gray-400">=</span> 
+                        <span class="text-gray-200 animate-pulse">?</span>
+                    </div>
+
+                    <div id="options-grid" class="grid grid-cols-2 gap-4 w-full max-w-md"></div>
+                </div>
+
+                <div id="feedback" class="text-center h-12 font-bold text-2xl transition-all duration-300"></div>
+            </div>
+        </div>
+
+        <!-- 5. RESULT SCREEN -->
+        <div id="result-screen" class="hidden text-center bg-white rounded-3xl shadow-xl p-10 border-4 border-yellow-400">
+            <div class="logo-container">
+                <img src="https://api.screenshotone.com/take?url=https%3A%2F%2Ffiles.oaiusercontent.com%2Ffile-XpI5mO2WcAtbXkY1S8fVzL%3Fse%3D2024-05-22T08%253A46%253A17Z%26sp%3Dr%26sv%3D2021-08-06%26sr%3Db%26rscc%3Dmax-age%253D31536000%252C%2520immutable%26rscd%3Dattachment%253B%2520filename%253Dlgo_sd_panrita-removebg-preview.jpg%26sig%3DA4uW90vjE8Gf4p6J/vO6r7F0K4Zt8mO2WcAtbXkY1S8fVzL&access_key=YOUR_ACCESS_KEY" alt="Logo SD" class="logo-sd" onerror="this.src='https://placehold.co/100x100?text=SD+Panrita'">
+            </div>
+            <h2 id="res-greeting" class="title-font text-5xl text-yellow-500 mb-4">Hebat! 🎉</h2>
+            <p class="text-2xl mb-6 font-semibold uppercase tracking-wide text-gray-600">SD UNGGULAN Akar Panrita</p>
+            <p class="text-xl mb-4 font-semibold">Tantangan <span id="res-title"></span> Selesai!</p>
+            <div id="res-emoji" class="text-7xl mb-8 animate-bounce">🏆</div>
+            
+            <div class="bg-green-50 rounded-2xl p-6 mb-8 inline-block min-w-[200px] border-2 border-green-100 shadow-sm">
+                <p class="text-lg text-gray-600 font-bold">Skor Kamu</p>
+                <p class="font-bold text-6xl text-green-600"><span id="final-score">0</span><span class="text-3xl text-gray-400">/20</span></p>
+            </div>
+            
+            <div id="unlock-msg" class="text-blue-600 font-bold mb-8 h-8 text-lg"></div>
+            
+            <div class="flex flex-col gap-3 max-w-xs mx-auto">
+                <button onclick="backToMenu()" class="bg-orange-500 hover:bg-orange-600 text-white title-font text-2xl py-4 rounded-2xl shadow-lg transform active:scale-95 transition-all">
+                    Lanjut Bermain
+                </button>
+                <button onclick="backToModeSelection()" class="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-3 rounded-xl transition-all">
+                    🏠 Kembali ke Awal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Global
+        let currentOperation = 'kali'; 
+        let unlockedLevels = { kali: 1, bagi: 1 };
+        let isMixedMode = false;
+        let fixedNumber = 1;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let questionSequence = [];
+        const totalQuestions = 20;
+        
+        let timeLeft = 15;
+        let timerInterval = null;
+        const initialTime = 15;
+
+        // Sound Engine
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            const now = audioCtx.currentTime;
+
+            if (type === 'correct') {
+                oscillator.type = 'sine';
+                [392, 523, 659, 783].forEach((f, i) => oscillator.frequency.setValueAtTime(f, now + i*0.05));
+                gainNode.gain.setValueAtTime(0.3, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                oscillator.start(); oscillator.stop(now + 0.4);
+            } else {
+                oscillator.type = 'triangle';
+                oscillator.frequency.setValueAtTime(220, now);
+                oscillator.frequency.exponentialRampToValueAtTime(110, now + 0.5);
+                gainNode.gain.setValueAtTime(0.3, now);
+                gainNode.gain.linearRampToValueAtTime(0.01, now + 0.5);
+                oscillator.start(); oscillator.stop(now + 0.5);
+            }
+        }
+
+        // Navigation
+        function selectOperation(op) {
+            currentOperation = op;
+            document.getElementById('mode-screen').classList.add('hidden');
+            document.getElementById('setup-screen').classList.remove('hidden');
+        }
+
+        function saveInitialLevel() {
+            const val = parseInt(document.getElementById('initial-level-select').value);
+            if(val === 10) {
+                unlockedLevels[currentOperation] = 10;
+            } else {
+                unlockedLevels[currentOperation] = val;
+            }
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('main-menu').classList.remove('hidden');
+            setupMenu();
+        }
+
+        function backToModeSelection() {
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('mode-screen').classList.remove('hidden');
+        }
+
+        function resetApplication() {
+            unlockedLevels = { kali: 1, bagi: 1 };
+            location.reload();
+        }
+
+        // Logic Game
+        function setupMenu() {
+            const container = document.getElementById('menu-grid');
+            const unlocked = unlockedLevels[currentOperation];
+            const symbol = currentOperation === 'kali' ? '×' : '÷';
+            document.getElementById('menu-title').innerText = currentOperation === 'kali' ? "Petualangan Perkalian" : "Petualangan Pembagian";
+            
+            container.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const btn = document.createElement('button');
+                const isLocked = i > unlocked;
+                btn.className = `p-8 rounded-2xl text-white title-font text-3xl shadow-lg transition-transform 
+                                ${isLocked ? 'locked' : getColorClass(i) + ' card-bounce'}`;
+                btn.innerHTML = isLocked ? `🔒 ${i}` : `${symbol} ${i}`;
+                btn.disabled = isLocked;
+                btn.onclick = () => startModule(i);
+                container.appendChild(btn);
+            }
+
+            const mixedBtn = document.getElementById('mixed-btn');
+            if (unlocked >= 10) {
+                mixedBtn.disabled = false;
+                mixedBtn.classList.remove('locked');
+                mixedBtn.innerHTML = "🌟 CAMPURAN 🌟";
+            } else {
+                mixedBtn.disabled = true;
+                mixedBtn.classList.add('locked');
+                mixedBtn.innerHTML = "🔒 CAMPURAN 🔒";
+            }
+        }
+
+        function getColorClass(i) {
+            const colors = ['bg-red-400', 'bg-blue-400', 'bg-green-400', 'bg-yellow-400', 'bg-purple-400', 'bg-pink-400', 'bg-indigo-400', 'bg-teal-400', 'bg-orange-400', 'bg-cyan-400'];
+            return colors[(i-1) % colors.length];
+        }
+
+        function startModule(num) {
+            isMixedMode = false;
+            fixedNumber = num;
+            initGame(`${currentOperation === 'kali' ? 'Perkalian' : 'Pembagian'} ${num}`);
+        }
+
+        function startMixedModule() {
+            isMixedMode = true;
+            initGame(`Mode Campuran`);
+        }
+
+        function initGame(title) {
+            currentQuestionIndex = 0;
+            score = 0;
+            questionSequence = Array.from({length: 20}, () => Math.floor(Math.random() * 10) + 1);
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('module-title').innerText = title;
+            document.getElementById('op-symbol').innerText = currentOperation === 'kali' ? '×' : '÷';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const rand = questionSequence[currentQuestionIndex];
+            const activeFixed = isMixedMode ? (Math.floor(Math.random() * 9) + 2) : fixedNumber;
+            
+            let numL, numR, correct;
+            if (currentOperation === 'kali') {
+                numL = rand;
+                numR = activeFixed;
+                correct = numL * numR;
+            } else {
+                correct = rand;
+                numR = activeFixed;
+                numL = correct * numR;
+            }
+
+            document.getElementById('num-left').innerText = numL;
+            document.getElementById('num-right').innerText = numR;
+            document.getElementById('current-index').innerText = currentQuestionIndex + 1;
+            document.getElementById('progress').style.width = `${(currentQuestionIndex / totalQuestions) * 100}%`;
+            
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+            let options = [correct];
+            while (options.length < 4) {
+                let off = (Math.floor(Math.random() * 5) + 1);
+                let w = Math.random() > 0.5 ? correct + off : correct - off;
+                if (w > 0 && !options.includes(w)) options.push(w);
+            }
+            options.sort(() => Math.random() - 0.5).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn bg-white border-4 border-gray-100 hover:border-blue-400 hover:bg-blue-50 p-6 rounded-2xl text-3xl font-bold transition-all shadow-sm active:scale-95";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(opt, correct);
+                optionsGrid.appendChild(btn);
+            });
+            document.getElementById('feedback').innerText = '';
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = initialTime;
+            document.getElementById('timer-text').innerText = timeLeft;
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer-text').innerText = timeLeft;
+                if (timeLeft <= 3) document.getElementById('timer-text').parentElement.classList.add('timer-warning');
+                else document.getElementById('timer-text').parentElement.classList.remove('timer-warning');
+                if (timeLeft <= 0) handleTimeout();
+            }, 1000);
+        }
+
+        function handleTimeout() {
+            checkAnswer(-1, -1);
+        }
+
+        function checkAnswer(selected, correct) {
+            clearInterval(timerInterval);
+            const feedback = document.getElementById('feedback');
+            const buttons = document.querySelectorAll('#options-grid button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selected === correct) {
+                score++; playSound('correct');
+                feedback.innerText = "MANTAP! 🌟";
+                feedback.className = "text-center h-12 font-bold text-2xl text-green-500 animate-bounce";
+            } else {
+                playSound('wrong');
+                feedback.innerText = selected === -1 ? "WAKTU HABIS! ⏰" : "YAH, KURANG TEPAT 😊";
+                feedback.className = "text-center h-12 font-bold text-2xl text-red-500";
+            }
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < totalQuestions) showQuestion();
+                else showResult();
+            }, 1500);
+        }
+
+        function showResult() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('res-title').innerText = isMixedMode ? "Campuran" : `${currentOperation === 'kali' ? 'Perkalian' : 'Pembagian'} ${fixedNumber}`;
+            document.getElementById('final-score').innerText = score;
+            
+            const msg = document.getElementById('unlock-msg');
+            if (score >= 18) {
+                document.getElementById('res-greeting').innerText = "LUAR BIASA! 🏆";
+                if (!isMixedMode && fixedNumber === unlockedLevels[currentOperation] && fixedNumber < 10) {
+                    unlockedLevels[currentOperation]++;
+                    msg.innerText = "Level Baru Terbuka! 🔓";
+                } else {
+                    msg.innerText = "Kamu sudah sangat hebat!";
+                }
+            } else {
+                document.getElementById('res-greeting').innerText = "SEMANGAT! 💪";
+                msg.innerText = "Ayo coba lagi untuk buka level baru!";
+            }
+        }
+
+        function backToMenu() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('main-menu').classList.remove('hidden');
+            setupMenu();
+        }
+    </script>
+</body>
+</html>
